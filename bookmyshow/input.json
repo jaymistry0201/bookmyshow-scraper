@@ -1,0 +1,15 @@
+{
+   "machine_name": "book",
+   "workflow_name": "TestWorkFlow",
+   "input_data": {
+      "city": "mumbai, delhi-ncr, bengaluru, hyderabad, chandigarh, ahmedabad, pune",
+      "categories": [],
+      "max_result": "all",
+      "dates": [],
+      "languages": [],
+      "more_filters": [],
+      "price": []
+   },
+   "output": "book.json",
+   "depends_machine": []
+}  

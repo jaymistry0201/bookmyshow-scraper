@@ -1,0 +1,104 @@
+{
+  "name": "BookMyShow",
+  "version": "1.0.0",
+  "title": "BookMyShow Event Scraper",
+  "author": "Softqube Technologies LLC",
+  "license": "Proprietary",
+  "short_description": "<p><b>BookMyShow Event Scraper</b> collects structured event details from BookMyShow explorer and event details pages using filters such as city, categories, dates, languages, price range, and more.</p>",
+  "long_description": "<p>The <b>BookMyShow Event Scraper</b> is designed to help users collect event information from BookMyShow discovery/explorer pages in a clean and structured JSON format.</p><p>Users provide a target city and optional filters such as categories, maximum number of results, date filters, language preferences, price ranges, or a direct BookMyShow explore URL. The machine visits the corresponding explore page, scrolls to load matching cards, extracts event URLs, and concurrently scrapes detailed metadata from each event page.</p><p>This machine is useful for event analysis, discovery, local activity monitoring, marketing research, lead generation, and structured entertainment data collection.</p>",
+  "specification": {
+    "input": "<ul><li><b>city</b>: String – Optional. Target city for BookMyShow exploration. Default: ahmedabad.</li><li><b>categories</b>: Array – Optional. Categories to filter (e.g. comedy-shows, workshops, music-shows).</li><li><b>max_result</b>: String or Integer – Optional. Maximum number of unique events to scrape. Default: 100.</li><li><b>URL</b>: String – Optional. Direct BookMyShow explore page URL.</li><li><b>dates</b>: Array – Optional. Filter by date choices (today, tomorrow, this-weekend).</li><li><b>languages</b>: Array – Optional. Filter by languages (english, hindi, gujarati, etc.).</li><li><b>price</b>: Array – Optional. Filter by price ranges (free, 0-500, 501-2000, above-2000).</li><li><b>more_filters</b>: Array – Optional. Filter by options (outdoor-events, fast-filling, kids-allowed).</li></ul>",
+    "output": "<ul><li><b>title</b>: String – Event title.</li><li><b>url</b>: String – Direct event page URL.</li><li><b>venue</b>: String – Event venue location.</li><li><b>image_url</b>: String – Event image URL.</li><li><b>price</b>: String – Price range or starting ticket price.</li><li><b>duration</b>: String – Duration of the event.</li><li><b>date</b>: String – Event date text.</li><li><b>date_range</b>: String – Explicit date range.</li><li><b>start_time</b>: String – Event start time.</li><li><b>age_limit</b>: String – Age limit details.</li><li><b>category</b>: String – Main category classification.</li><li><b>genre</b>: String – Event genre tags.</li><li><b>language</b>: String – Event languages list.</li></ul>"
+  },
+  "infrastructure": {
+    "os": "Linux",
+    "storage": "10 GB",
+    "memory": "512Mi",
+    "cpu": "1",
+    "cloud": "AWS"
+  },
+  "parameters": [
+    {
+      "parakey": "city",
+      "paratype": "Dropdown Multiple Select",
+      "paravalueselection": "[\"mumbai\",\"delhi-ncr\",\"bengaluru\",\"hyderabad\",\"chandigarh\",\"ahmedabad\",\"pune\",\"chennai\",\"kolkata\",\"kochi\"]",
+      "detail": "Select one or more cities for BookMyShow event exploration. Default: ahmedabad.",
+      "dependson": "",
+      "dependsonvalue": ""
+    },
+    {
+      "parakey": "categories",
+      "paratype": "Dropdown Multiple Select",
+      "paravalueselection": "[\"events\",\"comedy-shows\",\"workshops\",\"music-shows\",\"performances\",\"meetups\",\"kids\",\"exhibitions\",\"conferences\",\"spirituality\",\"talks\",\"plays\",\"sports\",\"activities\"]",
+      "detail": "Select one or more event categories to scrape.",
+      "dependson": "",
+      "dependsonvalue": ""
+    },
+    {
+      "parakey": "max_result",
+      "paratype": "Text Box",
+      "paravalueselection": "",
+      "detail": "Maximum number of total events to scrape. Default is 100.",
+      "dependson": "",
+      "dependsonvalue": ""
+    },
+    {
+      "parakey": "URL",
+      "paratype": "Text Box",
+      "paravalueselection": "",
+      "detail": "Direct explore page URL (takes precedence over categories).",
+      "dependson": "",
+      "dependsonvalue": ""
+    },
+    {
+      "parakey": "dates",
+      "paratype": "Dropdown Multiple Select",
+      "paravalueselection": "[\"today\",\"tomorrow\",\"this-weekend\",\"Date Range\"]",
+      "detail": "Filter by event dates.",
+      "dependson": "",
+      "dependsonvalue": ""
+    },
+    {
+      "parakey": "languages",
+      "paratype": "Dropdown Multiple Select",
+      "paravalueselection": "[\"english\",\"hindi\",\"gujarati\",\"tamil\",\"telugu\",\"marathi\",\"kannada\",\"malayalam\",\"bengali\",\"punjabi\",\"urdu\",\"sanskrit\",\"french\",\"spanish\",\"german\"]",
+      "detail": "Filter by event languages.",
+      "dependson": "",
+      "dependsonvalue": ""
+    },
+    {
+      "parakey": "price",
+      "paratype": "Dropdown Multiple Select",
+      "paravalueselection": "[\"free\",\"0-500\",\"501-2000\",\"above-2000\"]",
+      "detail": "Filter by ticket price ranges.",
+      "dependson": "",
+      "dependsonvalue": ""
+    },
+    {
+      "parakey": "more_filters",
+      "paratype": "Dropdown Multiple Select",
+      "paravalueselection": "[\"outdoor-events\",\"fast-filling\",\"kids-allowed\",\"must-attend\",\"unmissable-events\",\"spiritual\",\"online-streaming\",\"workshops-and-more\",\"talks-and-discussions\"]",
+      "detail": "Filter by other search options.",
+      "dependson": "",
+      "dependsonvalue": ""
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does this machine do?",
+      "answer": "It collects structured event information from BookMyShow explorer listing pages and extracts full details (like duration, language, and venue) from individual event pages."
+    },
+    {
+      "question": "Is any input field strictly required?",
+      "answer": "No. The city defaults to ahmedabad, and categories default to events, comedy-shows, and workshops. Other fields are optional filters."
+    },
+    {
+      "question": "What does max_result do?",
+      "answer": "max_result controls the maximum number of unique events to load and populate details for. The default limit is 100."
+    },
+    {
+      "question": "How do multiple-select filters behave?",
+      "answer": "When you select multiple values (e.g. today and tomorrow), the scraper automatically formats them using BookMyShow's native pipe (|) query operator to filter events in a single page request."
+    }
+  ]
+}
