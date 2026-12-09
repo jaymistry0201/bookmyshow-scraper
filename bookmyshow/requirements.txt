@@ -1,3 +1,4 @@
 git+https://github.com/QuantumDatalytica-LLC/quantum-core-engine.git@v2.0.0
 beautifulsoup4
 curl-cffi
+primp
